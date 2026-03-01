@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plan your Uttarakhand trip with AI-powered expense calculator. Kedarnath, Badrinath, Auli and more." />
+  <title>Dev Bhoomi — Uttarakhand Trip Planner</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@300;400;600;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="devanagari">देव</span>
+        <span class="nav-logo-text">Bhoomi</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#places" class="nav-link">Destinations</a></li>
+        <li><a href="#calculator" class="nav-link">Calculator</a></li>
+        <li><a href="#ai-section" class="nav-link">AI Planner</a></li>
+        <li><a href="#tips" class="nav-link">Travel Tips</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-layers">
+      <div class="layer layer-1"></div>
+      <div class="layer layer-2"></div>
+      <div class="layer layer-3"></div>
+    </div>
+
+    <div class="hero-mountains">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,400 L0,250 L100,120 L180,200 L280,60 L380,170 L480,30 L580,150 L660,80 L740,180 L840,40 L940,160 L1040,20 L1120,130 L1200,70 L1300,160 L1380,100 L1440,140 L1440,400 Z" fill="rgba(255,255,255,0.03)"/>
+        <path d="M0,400 L0,290 L160,180 L260,240 L380,160 L500,220 L620,140 L740,210 L860,130 L980,200 L1100,120 L1220,190 L1340,150 L1440,200 L1440,400 Z" fill="rgba(255,255,255,0.05)"/>
+        <path d="M0,400 L0,340 L200,260 L360,310 L520,240 L680,300 L840,220 L1000,280 L1160,230 L1320,290 L1440,260 L1440,400 Z" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+
+    <div class="hero-snowflakes" id="snowflakes"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        <span>Sacred Himalayan Journeys</span>
+      </div>
+      <h1 class="hero-title reveal-up delay-1">
+        <span class="title-line-1">
+          <span class="devanagari-large">देव भूमि</span>
+        </span>
+        <span class="title-line-2">Uttarakhand</span>
+        <span class="title-accent">Trip Planner</span>
+      </h1>
+      <p class="hero-sub reveal-up delay-2">
+        AI-powered travel planning for India's most sacred and stunning destinations
+      </p>
+      <div class="hero-stats reveal-up delay-3">
+        <div class="stat"><span class="stat-num" data-count="16">0</span><span class="stat-label">Destinations</span></div>
+        <div class="stat-divider">✦</div>
+        <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-label">Char Dhams</span></div>
+        <div class="stat-divider">✦</div>
+        <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">% Free Tool</span></div>
+      </div>
+      <div class="hero-cta reveal-up delay-4">
+        <a href="#places" class="btn btn-primary">Start Planning</a>
+        <a href="#ai-section" class="btn btn-ghost">✨ AI Assistant</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ WEATHER STRIP ═══════════ -->
+  <div class="weather-strip" id="weatherStrip">
+    <div class="weather-strip-inner">
+      <div class="weather-item" id="seasonInfo">
+        <span class="weather-icon">📅</span>
+        <span id="seasonText">Loading season info...</span>
+      </div>
+      <div class="weather-divider">|</div>
+      <div class="weather-item">
+        <span class="weather-icon">⛰️</span>
+        <span>Char Dham opens: <strong>May 2025</strong></span>
+      </div>
+      <div class="weather-divider">|</div>
+      <div class="weather-item">
+        <span class="weather-icon">❄️</span>
+        <span>Kedarnath altitude: <strong>3,583m</strong></span>
+      </div>
+      <div class="weather-divider">|</div>
+      <div class="weather-item">
+        <span class="weather-icon">🌸</span>
+        <span>Valley of Flowers: <strong>Jul–Oct only</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ DESTINATIONS ═══════════ -->
+  <section class="section" id="places">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Explore</div>
+        <h2 class="section-title">Sacred & Scenic <span class="highlight">Destinations</span></h2>
+        <p class="section-desc">Click any destination to add it to your trip. Select multiple to build your perfect itinerary.</p>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Char Dham">Char Dham</button>
+          <button class="filter-btn" data-filter="Spiritual">Spiritual</button>
+          <button class="filter-btn" data-filter="Trek">Trekking</button>
+          <button class="filter-btn" data-filter="Hill Station">Hill Stations</button>
+          <button class="filter-btn" data-filter="Adventure">Adventure</button>
+          <button class="filter-btn" data-filter="Wildlife">Wildlife</button>
+        </div>
+      </div>
+
+      <div class="places-grid" id="placesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <div class="selection-bar" id="selectionBar">
+        <div class="selection-info">
+          <span class="selection-icon">🗺️</span>
+          <span id="selectionCount">0 destinations selected</span>
+        </div>
+        <button class="btn btn-sm btn-saffron" onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">
+          Calculate Cost →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CALCULATOR ═══════════ -->
+  <section class="section section-dark" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Budget</div>
+        <h2 class="section-title">Trip Expense <span class="highlight">Calculator</span></h2>
+        <p class="section-desc">Get a detailed cost breakdown tailored to your travel style and group size.</p>
+      </div>
+
+      <div class="calc-wrapper">
+        <div class="calc-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="people"><span class="form-icon">👥</span> Travellers</label>
+              <div class="input-stepper">
+                <button class="stepper-btn" onclick="stepInput('people',-1)">−</button>
+                <input type="number" id="people" value="2" min="1" max="50" />
+                <button class="stepper-btn" onclick="stepInput('people',1)">+</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="days"><span class="form-icon">📆</span> Days</label>
+              <div class="input-stepper">
+                <button class="stepper-btn" onclick="stepInput('days',-1)">−</button>
+                <input type="number" id="days" value="5" min="1" max="30" />
+                <button class="stepper-btn" onclick="stepInput('days',1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><span class="form-icon">🏨</span> Accommodation Type</label>
+            <div class="option-cards" id="hotelOptions">
+              <div class="option-card active" data-value="budget" onclick="selectOption('hotel','budget',this)">
+                <div class="option-icon">🏕️</div>
+                <div class="option-name">Budget</div>
+                <div class="option-price">₹500–₹1,200/night</div>
+                <div class="option-desc">Dharamshala, Guest House</div>
+              </div>
+              <div class="option-card" data-value="mid" onclick="selectOption('hotel','mid',this)">
+                <div class="option-icon">🏨</div>
+                <div class="option-name">Mid Range</div>
+                <div class="option-price">₹1,500–₹4,000/night</div>
+                <div class="option-desc">2–3 Star Hotels</div>
+              </div>
+              <div class="option-card" data-value="luxury" onclick="selectOption('hotel','luxury',this)">
+                <div class="option-icon">🏩</div>
+                <div class="option-name">Luxury</div>
+                <div class="option-price">₹5,000–₹20,000/night</div>
+                <div class="option-desc">4–5 Star Resorts</div>
+              </div>
+              <div class="option-card" data-value="camp" onclick="selectOption('hotel','camp',this)">
+                <div class="option-icon">⛺</div>
+                <div class="option-name">Camping</div>
+                <div class="option-price">₹400–₹800/night</div>
+                <div class="option-desc">Tent & Riverside Camp</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><span class="form-icon">🍽️</span> Food Style</label>
+            <div class="option-cards" id="foodOptions">
+              <div class="option-card active" data-value="local" onclick="selectOption('food','local',this)">
+                <div class="option-icon">🫕</div>
+                <div class="option-name">Local Dhabas</div>
+                <div class="option-price">₹150–₹350/day</div>
+              </div>
+              <div class="option-card" data-value="mid" onclick="selectOption('food','mid',this)">
+                <div class="option-icon">🍱</div>
+                <div class="option-name">Mix</div>
+                <div class="option-price">₹400–₹700/day</div>
+              </div>
+              <div class="option-card" data-value="restaurant" onclick="selectOption('food','restaurant',this)">
+                <div class="option-icon">🍽️</div>
+                <div class="option-name">Restaurants</div>
+                <div class="option-price">₹800–₹1,500/day</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="travelMode"><span class="form-icon">🚗</span> Travel Mode</label>
+              <select id="travelMode" class="styled-select">
+                <option value="bus">🚌 Bus / Shared Taxi</option>
+                <option value="car" selected>🚗 Private Car / SUV</option>
+                <option value="bike">🏍️ Bike / Self-drive</option>
+                <option value="helicopter">🚁 Helicopter (Premium)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="startCity"><span class="form-icon">📍</span> Starting City</label>
+              <select id="startCity" class="styled-select">
+                <option value="delhi">New Delhi</option>
+                <option value="dehradun" selected>Dehradun</option>
+                <option value="haridwar">Haridwar / Rishikesh</option>
+                <option value="kathgodam">Kathgodam (Kumaon)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="calculate()">
+            <span class="btn-icon">✦</span>
+            Calculate My Budget
+          </button>
+        </div>
+
+        <!-- Live Preview Panel -->
+        <div class="calc-preview" id="calcPreview">
+          <div class="preview-title">Live Preview</div>
+          <div class="preview-donut-wrap">
+            <canvas id="donutChart" width="200" height="200"></canvas>
+            <div class="donut-center">
+              <div class="donut-total" id="donutTotal">₹0</div>
+              <div class="donut-label">Estimated</div>
+            </div>
+          </div>
+          <div class="preview-legend" id="previewLegend"></div>
+          <div class="preview-selected">
+            <div class="preview-selected-title">Selected Places</div>
+            <div id="previewPlaces" class="preview-tags">
+              <span class="preview-tag-empty">No places selected yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="results-section" id="resultsSection" style="display:none">
+        <div class="results-header">
+          <h3>Your Trip Budget Breakdown</h3>
+          <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Print</button>
+        </div>
+
+        <div class="breakdown-grid" id="breakdownGrid"></div>
+
+        <div class="total-card" id="totalCard">
+          <div class="total-bg-text">TOTAL</div>
+          <div class="total-label">Estimated Total Cost</div>
+          <div class="total-amount" id="totalAmount">₹0</div>
+          <div class="total-sub" id="totalSub"></div>
+          <div class="range-note" id="rangeNote"></div>
+        </div>
+
+        <div class="itinerary-table" id="itineraryTable"></div>
+
+        <div class="tips-section" id="tipsSection"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ AI PLANNER ═══════════ -->
+  <section class="section" id="ai-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag ai-tag">✨ AI Powered</div>
+        <h2 class="section-title">AI Travel <span class="highlight">Planner</span></h2>
+        <p class="section-desc">Ask anything about your Uttarakhand trip — routes, best time to visit, packing lists, safety tips and more.</p>
+      </div>
+
+      <div class="ai-wrapper">
+        <div class="ai-chat" id="aiChat">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-message ai-message">
+              <div class="message-avatar">🏔️</div>
+              <div class="message-bubble">
+                <p>Namaste! 🙏 I'm your AI travel companion for Uttarakhand. I can help you with:</p>
+                <ul>
+                  <li>🗺️ Best route planning between destinations</li>
+                  <li>📅 Ideal travel dates & weather info</li>
+                  <li>🎒 Packing list for high-altitude treks</li>
+                  <li>💡 Budget-saving tips and tricks</li>
+                  <li>🏨 Accommodation recommendations</li>
+                </ul>
+                <p>What would you like to know?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-quick-prompts" id="quickPrompts">
+            <button class="quick-prompt" onclick="sendQuickPrompt(this)">Best time to visit Kedarnath?</button>
+            <button class="quick-prompt" onclick="sendQuickPrompt(this)">Suggest a 7-day Char Dham itinerary</button>
+            <button class="quick-prompt" onclick="sendQuickPrompt(this)">What to pack for high altitude?</button>
+            <button class="quick-prompt" onclick="sendQuickPrompt(this)">Is helicopter safe for Kedarnath?</button>
+            <button class="quick-prompt" onclick="sendQuickPrompt(this)">Budget trip tips for solo traveller</button>
+          </div>
+
+          <div class="chat-input-wrap">
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              placeholder="Ask about routes, budget, packing, best seasons..."
+              rows="1"
+              onkeydown="handleChatKey(event)"
+            ></textarea>
+            <button class="chat-send" id="chatSend" onclick="sendChatMessage()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="ai-features">
+          <div class="ai-feature-card" id="packingCard">
+            <div class="ai-feature-icon">🎒</div>
+            <div class="ai-feature-title">Smart Packing List</div>
+            <div class="ai-feature-desc">Generate a custom packing list based on your selected destinations and season.</div>
+            <button class="btn btn-ghost btn-sm" onclick="generatePackingList()">Generate List</button>
+          </div>
+          <div class="ai-feature-card" id="routeCard">
+            <div class="ai-feature-icon">🗺️</div>
+            <div class="ai-feature-title">Route Optimizer</div>
+            <div class="ai-feature-desc">Get the most efficient travel route for your selected destinations.</div>
+            <button class="btn btn-ghost btn-sm" onclick="optimizeRoute()">Optimize Route</button>
+          </div>
+          <div class="ai-feature-card" id="altitudeCard">
+            <div class="ai-feature-icon">⚕️</div>
+            <div class="ai-feature-title">Altitude Guide</div>
+            <div class="ai-feature-desc">Get altitude sickness prevention tips and acclimatization schedule.</div>
+            <button class="btn btn-ghost btn-sm" onclick="getAltitudeGuide()">Get Guide</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ TIPS ═══════════ -->
+  <section class="section section-dark" id="tips">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Essentials</div>
+        <h2 class="section-title">Travel <span class="highlight">Tips</span></h2>
+      </div>
+      <div class="tips-grid" id="staticTipsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <span class="devanagari">देव</span>
+            <span class="nav-logo-text">Bhoomi</span>
+          </div>
+          <p>Plan your sacred Himalayan journey with precision and ease.</p>
+        </div>
+        <div class="footer-note">
+          <p>✦ Prices are approximate estimates and may vary by season, availability and booking platform.</p>
+          <p>Always verify current road conditions and temple timings before travelling.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Made by Arya for Dev Bhoomi</span>
+        <span>ॐ नमः शिवाय</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="ai.js"></script>
+</body>
+</html>
